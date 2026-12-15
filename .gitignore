@@ -43,3 +43,6 @@ node_modules/
 
 # 保留课题讲义、Notebook、结果图表、运行记录及各目录的 .gitkeep。
 # 不统一忽略 results/、docs/、materials/、*.log、*.csv 或文档附件。
+
+# 预览面板生成的本地缓存文件
+*.miora
