@@ -1,0 +1,21 @@
+_target_: boltzgen.task.filter.filter.Filter
+budget: 6
+top_budget: 10
+use_affinity: false
+filter_cysteine: true
+from_inverse_folded: true
+filter_bindingsite: false
+modality: peptide
+peptide_type: linear
+alpha: 0.001
+random_state: 0
+metrics_override:
+  plip_hbonds_refolded: 0.5
+  delta_sasa_refolded: 0.5
+  plip_saltbridge_refolded: 0.5
+num_liability_plots: 0
+plot_seq_logos: false
+design_dir: /data/antibody_work/runs/filter_interface/intermediate_designs_inverse_folded
+outdir: /data/antibody_work/runs/filter_interface
+filter_designfolding: false
+filter_biased: true

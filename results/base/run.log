@@ -1,0 +1,130 @@
+START 2026-12-14 17:13:00
+/opt/conda/lib/python3.12/site-packages/pytorch_lightning/utilities/migration/utils.py:56: The loaded checkpoint was produced with Lightning v2.5.5, which is newer than your current Lightning version: v2.5.0
+Predicting: |          | 0/? [00:00<?, ?it/s][Step 1/5] design - Predicting: |          | 0/? [00:00<?, ?it/s][Step 1/5] design - Predicting:   0%|          | 0/16 [00:00<?, ?it/s]Predicting DataLoader 0:   0%|          | 0/16 [00:00<?, ?it/s]       [Step 1/5] design - Predicting DataLoader 0: :   0%|          | 0/16 [00:00<?, ?it/s]/opt/conda/lib/python3.12/site-packages/torch/nn/functional.py:6006: UserWarning: 1Torch was not compiled with memory efficient attention. (Triggered internally at /workspace/framework/mcPytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:772.)
+  return _scaled_dot_product_attention(query, key, value, attn_mask, dropout_p, is_causal, scale = scale, enable_gqa = enable_gqa)
+[Step 1/5] design - Predicting DataLoader 0: :   6%|▋         | 1/16 [00:14<03:43,  0.07it/s][Step 1/5] design - Predicting DataLoader 0: :  12%|█▎        | 2/16 [00:28<03:19,  0.07it/s][Step 1/5] design - Predicting DataLoader 0: :  19%|█▉        | 3/16 [00:41<02:57,  0.07it/s][Step 1/5] design - Predicting DataLoader 0: :  25%|██▌       | 4/16 [00:53<02:39,  0.08it/s]Switched step_scale to 2.0
+Switched noise_scale to 0.88
+[Step 1/5] design - Predicting DataLoader 0: :  31%|███▏      | 5/16 [01:06<02:27,  0.07it/s][Step 1/5] design - Predicting DataLoader 0: :  38%|███▊      | 6/16 [01:19<02:12,  0.08it/s][Step 1/5] design - Predicting DataLoader 0: :  44%|████▍     | 7/16 [01:33<02:00,  0.07it/s][Step 1/5] design - Predicting DataLoader 0: :  50%|█████     | 8/16 [01:46<01:46,  0.07it/s]Loaded weights from /data/huggingface_home/hub/models--boltzgen--boltzgen-1/snapshots/c1be29e1f82ffcc72264f64b993c43fb4e0d17f0/boltzgen1_adherence.ckpt
+Switched checkpoint.
+[Step 1/5] design - Predicting DataLoader 0: :  56%|█████▋    | 9/16 [02:03<01:35,  0.07it/s][Step 1/5] design - Predicting DataLoader 0: :  62%|██████▎   | 10/16 [02:15<01:21,  0.07it/s][Step 1/5] design - Predicting DataLoader 0: :  69%|██████▉   | 11/16 [02:27<01:07,  0.07it/s][Step 1/5] design - Predicting DataLoader 0: :  75%|███████▌  | 12/16 [02:39<00:53,  0.08it/s]Switched step_scale to 1.8
+Switched noise_scale to 0.95
+[Step 1/5] design - Predicting DataLoader 0: :  81%|████████▏ | 13/16 [02:51<00:39,  0.08it/s][Step 1/5] design - Predicting DataLoader 0: :  88%|████████▊ | 14/16 [03:03<00:26,  0.08it/s][Step 1/5] design - Predicting DataLoader 0: :  94%|█████████▍| 15/16 [03:15<00:13,  0.08it/s][Step 1/5] design - Predicting DataLoader 0: : 100%|██████████| 16/16 [03:28<00:00,  0.08it/s]Number of failed examples: 0
+[Step 1/5] design - Predicting DataLoader 0: : 100%|██████████| 16/16 [03:28<00:00,  0.08it/s]
+Removing leading and/or trailing unresolved residues from included part of chain A in /opt/boltzgen/example/fab_targets/7uxq.cif.
+  Leading unresolved:  MET
+  Trailing unresolved: HIS
+
+Chain ids conflict with existing chain ids. Renaming with {'A': 'C'}. This is for the structure from '['../fab_scaffolds/adalimumab.6cr1.yaml', '../fab_scaffolds/necitumumab.6b3s.yaml']'.
+
+WARNING: view size is not compatible with input tensor's size and stride (in mcPyTorch, for performance reasons, 4 dimensional tensor's memcpyH2D will generate a tensor with NHWC layout on device) thus .view() is replaced with .contiguous().view().   If needed, please use 'export PYTORCH_DEFAULT_NCHW=1' to align to PyTorch's official behavior, and the replacement may be removed.
+/opt/conda/lib/python3.12/site-packages/pytorch_lightning/utilities/migration/utils.py:56: The loaded checkpoint was produced with Lightning v2.5.5, which is newer than your current Lightning version: v2.5.0
+Initializing FromGeneratedDataModule datasets for /data/antibody_work/runs/full/intermediate_designs
+[Info] Number of files to process (including already processed ones): 16
+Found 1 targets and 16 remaining designs that still need to be processed in this step.
+Predicting: |          | 0/? [00:00<?, ?it/s][Step 2/5] inverse_folding - Predicting: |          | 0/? [00:00<?, ?it/s][Step 2/5] inverse_folding - Predicting:   0%|          | 0/16 [00:00<?, ?it/s]Predicting DataLoader 0:   0%|          | 0/16 [00:00<?, ?it/s]                [Step 2/5] inverse_folding - Predicting DataLoader 0: :   0%|          | 0/16 [00:00<?, ?it/s]/opt/conda/lib/python3.12/site-packages/torch/nn/functional.py:6006: UserWarning: 1Torch was not compiled with memory efficient attention. (Triggered internally at /workspace/framework/mcPytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:772.)
+  return _scaled_dot_product_attention(query, key, value, attn_mask, dropout_p, is_causal, scale = scale, enable_gqa = enable_gqa)
+[Step 2/5] inverse_folding - Predicting DataLoader 0: :   6%|▋         | 1/16 [00:01<00:21,  0.70it/s][Step 2/5] inverse_folding - Predicting DataLoader 0: :  12%|█▎        | 2/16 [00:02<00:15,  0.91it/s][Step 2/5] inverse_folding - Predicting DataLoader 0: :  19%|█▉        | 3/16 [00:03<00:13,  0.98it/s][Step 2/5] inverse_folding - Predicting DataLoader 0: :  25%|██▌       | 4/16 [00:03<00:11,  1.04it/s][Step 2/5] inverse_folding - Predicting DataLoader 0: :  31%|███▏      | 5/16 [00:04<00:10,  1.07it/s][Step 2/5] inverse_folding - Predicting DataLoader 0: :  38%|███▊      | 6/16 [00:05<00:09,  1.04it/s][Step 2/5] inverse_folding - Predicting DataLoader 0: :  44%|████▍     | 7/16 [00:06<00:08,  1.07it/s][Step 2/5] inverse_folding - Predicting DataLoader 0: :  50%|█████     | 8/16 [00:07<00:07,  1.10it/s][Step 2/5] inverse_folding - Predicting DataLoader 0: :  56%|█████▋    | 9/16 [00:08<00:06,  1.12it/s][Step 2/5] inverse_folding - Predicting DataLoader 0: :  62%|██████▎   | 10/16 [00:08<00:05,  1.13it/s][Step 2/5] inverse_folding - Predicting DataLoader 0: :  69%|██████▉   | 11/16 [00:09<00:04,  1.14it/s][Step 2/5] inverse_folding - Predicting DataLoader 0: :  75%|███████▌  | 12/16 [00:10<00:03,  1.15it/s][Step 2/5] inverse_folding - Predicting DataLoader 0: :  81%|████████▏ | 13/16 [00:11<00:02,  1.17it/s][Step 2/5] inverse_folding - Predicting DataLoader 0: :  88%|████████▊ | 14/16 [00:11<00:01,  1.18it/s][Step 2/5] inverse_folding - Predicting DataLoader 0: :  94%|█████████▍| 15/16 [00:12<00:00,  1.19it/s][Step 2/5] inverse_folding - Predicting DataLoader 0: : 100%|██████████| 16/16 [00:13<00:00,  1.19it/s]Number of failed examples: 0
+[Step 2/5] inverse_folding - Predicting DataLoader 0: : 100%|██████████| 16/16 [00:13<00:00,  1.19it/s]
+WARNING: view size is not compatible with input tensor's size and stride (in mcPyTorch, for performance reasons, 4 dimensional tensor's memcpyH2D will generate a tensor with NHWC layout on device) thus .view() is replaced with .contiguous().view().   If needed, please use 'export PYTORCH_DEFAULT_NCHW=1' to align to PyTorch's official behavior, and the replacement may be removed.
+/opt/conda/lib/python3.12/site-packages/pytorch_lightning/utilities/migration/utils.py:56: The loaded checkpoint was produced with Lightning v2.5.5, which is newer than your current Lightning version: v2.5.0
+Initializing FromGeneratedDataModule datasets for /data/antibody_work/runs/full/intermediate_designs_inverse_folded
+[Info] Number of files to process (including already processed ones): 16
+Found 1 targets and 16 remaining designs that still need to be processed in this step.
+Predicting: |          | 0/? [00:00<?, ?it/s][Step 3/5] folding - Predicting: |          | 0/? [00:00<?, ?it/s][Step 3/5] folding - Predicting:   0%|          | 0/16 [00:00<?, ?it/s]Predicting DataLoader 0:   0%|          | 0/16 [00:00<?, ?it/s]        [Step 3/5] folding - Predicting DataLoader 0: :   0%|          | 0/16 [00:00<?, ?it/s]/opt/conda/lib/python3.12/site-packages/torch/nn/functional.py:6006: UserWarning: 1Torch was not compiled with memory efficient attention. (Triggered internally at /workspace/framework/mcPytorch/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp:772.)
+  return _scaled_dot_product_attention(query, key, value, attn_mask, dropout_p, is_causal, scale = scale, enable_gqa = enable_gqa)
+[Step 3/5] folding - Predicting DataLoader 0: :   6%|▋         | 1/16 [00:30<07:42,  0.03it/s][Step 3/5] folding - Predicting DataLoader 0: :  12%|█▎        | 2/16 [01:00<07:04,  0.03it/s][Step 3/5] folding - Predicting DataLoader 0: :  19%|█▉        | 3/16 [01:28<06:25,  0.03it/s][Step 3/5] folding - Predicting DataLoader 0: :  25%|██▌       | 4/16 [01:56<05:50,  0.03it/s][Step 3/5] folding - Predicting DataLoader 0: :  31%|███▏      | 5/16 [02:26<05:22,  0.03it/s][Step 3/5] folding - Predicting DataLoader 0: :  38%|███▊      | 6/16 [02:55<04:51,  0.03it/s][Step 3/5] folding - Predicting DataLoader 0: :  44%|████▍     | 7/16 [03:24<04:22,  0.03it/s][Step 3/5] folding - Predicting DataLoader 0: :  50%|█████     | 8/16 [03:53<03:53,  0.03it/s][Step 3/5] folding - Predicting DataLoader 0: :  56%|█████▋    | 9/16 [04:25<03:26,  0.03it/s][Step 3/5] folding - Predicting DataLoader 0: :  62%|██████▎   | 10/16 [04:52<02:55,  0.03it/s][Step 3/5] folding - Predicting DataLoader 0: :  69%|██████▉   | 11/16 [05:21<02:25,  0.03it/s][Step 3/5] folding - Predicting DataLoader 0: :  75%|███████▌  | 12/16 [05:48<01:56,  0.03it/s][Step 3/5] folding - Predicting DataLoader 0: :  81%|████████▏ | 13/16 [06:15<01:26,  0.03it/s][Step 3/5] folding - Predicting DataLoader 0: :  88%|████████▊ | 14/16 [06:42<00:57,  0.03it/s][Step 3/5] folding - Predicting DataLoader 0: :  94%|█████████▍| 15/16 [07:07<00:28,  0.04it/s][Step 3/5] folding - Predicting DataLoader 0: : 100%|██████████| 16/16 [07:35<00:00,  0.04it/s]Number of failed structure predictions: 0
+[Step 3/5] folding - Predicting DataLoader 0: : 100%|██████████| 16/16 [07:35<00:00,  0.04it/s]
+Initializing FromGeneratedDataModule datasets for /data/antibody_work/runs/full/intermediate_designs_inverse_folded
+[Info] Number of files to process (including already processed ones): 16
+Found 1 targets and 16 remaining designs that still need to be processed in this step.
+Processing samples:   0%|          | 0/16 [00:00<?, ?it/s]Processing samples:   6%|▋         | 1/16 [06:25<1:36:25, 385.67s/it]Processing samples:  12%|█▎        | 2/16 [06:26<37:07, 159.10s/it]  Processing samples:  19%|█▉        | 3/16 [06:31<19:18, 89.10s/it] Processing samples:  25%|██▌       | 4/16 [06:40<11:26, 57.24s/it]Processing samples:  38%|███▊      | 6/16 [06:40<04:29, 26.95s/it]Processing samples:  50%|█████     | 8/16 [06:40<02:02, 15.36s/it]Processing samples:  56%|█████▋    | 9/16 [06:40<01:22, 11.79s/it]Processing samples:  62%|██████▎   | 10/16 [06:41<00:53,  8.98s/it]Processing samples:  69%|██████▉   | 11/16 [06:42<00:33,  6.76s/it]Processing samples:  81%|████████▏ | 13/16 [06:42<00:11,  3.94s/it]Processing samples:  88%|████████▊ | 14/16 [06:42<00:06,  3.06s/it]Processing samples: 100%|██████████| 16/16 [06:42<00:00,  1.86s/it]Processing samples: 100%|██████████| 16/16 [07:44<00:00, 29.05s/it]
+Computed metrics successfully for 16 out of 16.
+Loading saved metrics from disk. 1% of total:   0%|          | 0/16 [00:00<?, ?it/s]Loading saved metrics from disk. 1% of total:  50%|█████     | 8/16 [00:00<00:00, 78.74it/s]Loading saved metrics from disk. 1% of total: 100%|██████████| 16/16 [00:00<00:00, 79.49it/s]
+Number of targets: 1. Number of designs: 16.
+Total number of designs:    16
+Duplicates found: 0. Removing duplicates. 16 designs remain.
+
+Num designs that pass the has_x filter with threshold 0 where lower is better: 16
+Remaining designs: 16
+Num designs that pass the filter_rmsd filter with threshold 2.5 where lower is better: 3
+Remaining designs: 3
+Num designs that pass the filter_rmsd_design filter with threshold 2.5 where lower is better: 14
+Remaining designs: 3
+Num designs that pass the CYS_fraction filter with threshold 0 where lower is better: 16
+Remaining designs: 3
+Num designs that pass the ALA_fraction filter with threshold 0.3 where lower is better: 16
+Remaining designs: 3
+Num designs that pass the GLY_fraction filter with threshold 0.3 where lower is better: 16
+Remaining designs: 3
+Num designs that pass the GLU_fraction filter with threshold 0.3 where lower is better: 16
+Remaining designs: 3
+Num designs that pass the LEU_fraction filter with threshold 0.3 where lower is better: 16
+Remaining designs: 3
+Num designs that pass the VAL_fraction filter with threshold 0.3 where lower is better: 16
+Remaining designs: 3
+Only 3 designs pass filters. We highly recommend relaxing the thresholds.
+
+
+Performing lazy greedy diversity optimization.:   0%|          | 0/5 [00:00<?, ?it/s]Performing lazy greedy diversity optimization.: 100%|██████████| 5/5 [00:00<00:00, 7123.48it/s]
+copy top design files: 0it [00:00, ?it/s]copy top design files: 10it [00:00, 1267.16it/s]
+copy diversity files:   0%|          | 0/6 [00:00<?, ?it/s]copy diversity files: 100%|██████████| 6/6 [00:00<00:00, 1618.17it/s]
+Files + CSV saved to /data/antibody_work/runs/full/final_ranked_designs
+
+Writing design files is done. Now making plots for a final summary .pdf file with statistics.
+Making liability plots for top 0 sequences.: 0it [00:00, ?it/s]Making liability plots for top 0 sequences.: 0it [00:00, ?it/s]
+A description of metrics and summarizing plots was written to: /data/antibody_work/runs/full/final_ranked_designs/results_overview.pdf
+
+=== Configuring pipeline ===
+Using dataset artifact: /data/huggingface_home/hub/datasets--boltzgen--inference-data/snapshots/c3d36fd276e9caf098c75d4113c6d5eb320b1a4c/mols.zip
+************** Checking design spec: example/fab_targets/pdl1_antibody_mini.yaml **************
+
+Removing leading and/or trailing unresolved residues from included part of chain A in /opt/boltzgen/example/fab_targets/7uxq.cif.
+  Leading unresolved:  MET
+  Trailing unresolved: HIS
+
+Chain ids conflict with existing chain ids. Renaming with {'A': 'C'}. This is for the structure from '['../fab_scaffolds/adalimumab.6cr1.yaml', '../fab_scaffolds/necitumumab.6b3s.yaml']'.
+Total designed residues: 64
+Design specification visualization is written to /data/antibody_work/runs/full/pdl1_antibody_mini.cif
+***********************************************************************************************
+Using kernels: False [device capability: (8, 0)]
+Config overrides for protocol antibody-anything: {'analysis': ['largest_hydrophobic=false', 'largest_hydrophobic_refolded=false'], 'filtering': ['filter_cysteine=true']}
+Using 1 devices
+Raw designs will be saved to: /data/antibody_work/runs/full/intermediate_designs
+Using diffusion batch size: 1
+Number of diffusion batches: 16
+Using model artifact: /data/huggingface_home/hub/models--boltzgen--boltzgen-1/snapshots/c1be29e1f82ffcc72264f64b993c43fb4e0d17f0/boltzgen1_diverse.ckpt
+Using model artifact: /data/huggingface_home/hub/models--boltzgen--boltzgen-1/snapshots/c1be29e1f82ffcc72264f64b993c43fb4e0d17f0/boltzgen1_adherence.ckpt
+Inverse fold will avoid the following residues: ['CYS']
+Inverse-folded designs will be saved to: /data/antibody_work/runs/full/intermediate_designs_inverse_folded
+Using model artifact: /data/huggingface_home/hub/models--boltzgen--boltzgen-1/snapshots/c1be29e1f82ffcc72264f64b993c43fb4e0d17f0/boltzgen1_ifold.ckpt
+Using model artifact: /data/huggingface_home/hub/models--boltzgen--boltzgen-1/snapshots/c1be29e1f82ffcc72264f64b993c43fb4e0d17f0/boltz2_conf_final.ckpt
+Final ranked designs will be saved to: /data/antibody_work/runs/full/final_ranked_designs
+[1] design                   
+[2] inverse_folding          
+[3] folding                  
+[4] analysis                 
+[5] filtering                
+Configuration complete. Configs written to /data/antibody_work/runs/full/config
+Steps manifest written to /data/antibody_work/runs/full/steps.yaml
+
+=== Executing pipeline ===
+**************************************************
+Pipeline step 1 of 5: design
+Running command: /opt/conda/bin/python3.12 /opt/conda/lib/python3.12/site-packages/boltzgen/resources/main.py /data/antibody_work/runs/full/config/design.yaml
+✓ Step design completed successfully in 298.1s
+**************************************************
+Pipeline step 2 of 5: inverse_folding
+Running command: /opt/conda/bin/python3.12 /opt/conda/lib/python3.12/site-packages/boltzgen/resources/main.py /data/antibody_work/runs/full/config/inverse_folding.yaml
+✓ Step inverse_folding completed successfully in 38.2s
+**************************************************
+Pipeline step 3 of 5: folding
+Running command: /opt/conda/bin/python3.12 /opt/conda/lib/python3.12/site-packages/boltzgen/resources/main.py /data/antibody_work/runs/full/config/folding.yaml
+✓ Step folding completed successfully in 551.6s
+**************************************************
+Pipeline step 4 of 5: analysis
+Running command: /opt/conda/bin/python3.12 /opt/conda/lib/python3.12/site-packages/boltzgen/resources/main.py /data/antibody_work/runs/full/config/analysis.yaml
+✓ Step analysis completed successfully in 483.4s
+**************************************************
+Pipeline step 5 of 5: filtering
+Running command: /opt/conda/bin/python3.12 /opt/conda/lib/python3.12/site-packages/boltzgen/resources/main.py /data/antibody_work/runs/full/config/filtering.yaml
+✓ Step filtering completed successfully in 22.4s

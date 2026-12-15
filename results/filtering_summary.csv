@@ -1,0 +1,7 @@
+strategy,budget,alpha,n_selected,mean_design_to_target_iptm,mean_plip_hbonds_refolded,mean_delta_sasa_refolded,mean_filter_rmsd,mean_liability_score,mean_pairwise_identity,note,filter_wall_s
+baseline,6,0.001,6,0.322,4.0,891.245,5.808,172.5,0.1317,"默认：质量优先 (alpha=0.001), budget=6",22.4
+alpha=0.5,6,0.5,6,0.319,4.167,837.476,6.132,158.333,0.1206,质量-多样性折中,22.8
+alpha=1.0,6,1.0,6,0.288,4.333,824.903,6.563,148.333,0.112,纯多样性,22.3
+interface-weighted,6,0.001,6,0.302,4.667,967.535,4.511,153.333,0.1213,强化氢键/盐桥/ΔSASA（权重减半→排名重要性×2）,25.8
+budget=3,3,0.001,3,0.369,6.0,981.355,1.84,166.667,0.1199,更严格预算,71.2
+budget=12,12,0.001,12,0.277,3.417,869.762,9.115,152.083,0.1292,更宽松预算,22.6
