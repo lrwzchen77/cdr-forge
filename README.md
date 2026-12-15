@@ -156,7 +156,7 @@ python scripts/analyze.py     # 生成 results/metrics_summary.csv 等 + 图（�
 | base | 16 designs / 50 steps / budget 6 | 5/5 成功，16 候选→top6 | 1393.7（各步之和：design 298.1 / inv 38.2 / fold 551.6 / ana 483.4 / filter 22.4） | `results/base/run.log` |
 | steps50 | 8 designs / 50 steps / budget 6 | 5/5 成功，8 候选→top6 | 870（墙钟） | `results/adv_steps50/run.log` |
 | steps200 | 8 designs / 200 steps / budget 6 | 5/5 成功，8 候选→top6 | 884（墙钟） | `results/adv_steps200/run.log` |
-| 筛选对照 ×5 | 只重跑 filtering | 全部 rc=0 | 22–26 s/个（CPU） | `results/filtering/*/filter.log` |
+| 筛选对照 ×5 | 只重跑 filtering | 全部 rc=0 | 22–26 s/个（CPU） | `results/filtering/*/filter.log`（baseline 见 `results/base/run.log`） |
 
 ### 2. 基础任务：筛选有效性对照（全部 16 vs top-6）
 
