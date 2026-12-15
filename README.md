@@ -238,7 +238,7 @@ python scripts/analyze.py     # 生成 results/metrics_summary.csv 等 + 图（�
 ### 7. 组内复现与展示
 
 - 复现人：待另一位组员按本 README「复现步骤」复查后填写。
-- 评审版本：待固定（提交后填写 commit/Release 链接）。
+- 评审版本：[9f8f76a](https://github.com/lrwzchen77/ai4s-2027-antibody-design-c550/commit/9f8f76a926949615db8e74d4853b4913301b7887)（commit `9f8f76a`；该快照地址保持可访问，后续迭代不影响）。
 - 复现命令与结果差异：待填写（建议至少复核 `results/metrics_summary.csv` 与 `results/filtering_summary.csv`）。
 - 展示材料：本 README、`results/figures/` 两张图、各 run 的 `results_overview.pdf`。
 
