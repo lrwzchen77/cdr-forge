@@ -239,9 +239,17 @@ python scripts/analyze.py     # 生成 results/metrics_summary.csv 等 + 图（�
 
 ### 7. 组内复现与展示
 
-- 复现人：待另一位组员按本 README「复现步骤」复查后填写。
-- 评审版本：[9f8f76a](https://github.com/lrwzchen77/cdr-forge/commit/9f8f76a926949615db8e74d4853b4913301b7887)（commit `9f8f76a`；该快照地址保持可访问，后续迭代不影响）。
-- 复现命令与结果差异：待填写（建议至少复核 `results/metrics_summary.csv` 与 `results/filtering_summary.csv`）。
+- 复现人：陈文喆（组长本人）。本组为单人小组，无第二位组员独立复现，如实记录此限制。
+- 评审版本：Release [`v1.0.0`](https://github.com/lrwzchen77/cdr-forge/releases/tag/v1.0.0)
+  （tag `v1.0.0`，固定本次评审版本；后续迭代保留该 tag 与 Release）。
+- 复现命令与结果差异：在非 C550 本地环境（Windows，Python 3.12 + pandas 3.1.2，无 matplotlib）执行
+  `python scripts/analyze.py`，由 `results/` 原始候选指标 CSV 与日志重生成
+  `results/metrics_summary.csv`、`results/filtering_summary.csv`、`results/summary_tables.md`，
+  重生成文件与仓库已提交版本**逐字节一致**（`git diff` 为空）；另从原始
+  `all_designs_metrics.csv` / `final_designs_metrics_6.csv` 独立复算 README 表中均值，结果一致
+  （base：iPTM 0.262→0.322、氢键 3.44→4.00、ΔSASA 851→891、RMSD 8.45→5.81、liability 149.4→172.5）。
+  差异与限制：本地无 matplotlib，未重绘 `results/figures/` 两张 PNG（由 C550 生成并入库，文件保留）；
+  未重跑依赖沐曦 C550 + BoltzGen 环境的 GPU 五步流程，端到端复现需按「复现步骤」在 C550 上执行。
 - 展示材料：本 README、`results/figures/` 两张图、各 run 的 `results_overview.pdf`。
 
 ## 局限与后续计划
