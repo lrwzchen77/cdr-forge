@@ -1,0 +1,70 @@
+START steps200 a1.0_w1 alpha=1.0 w=1 2026-12-21 16:49:31
+Total number of designs:     8
+Duplicates found: 0. Removing duplicates. 8 designs remain.
+
+Num designs that pass the has_x filter with threshold 0 where lower is better: 8
+Remaining designs: 8
+Num designs that pass the filter_rmsd filter with threshold 2.5 where lower is better: 0
+Remaining designs: 0
+Num designs that pass the filter_rmsd_design filter with threshold 2.5 where lower is better: 7
+Remaining designs: 0
+Num designs that pass the CYS_fraction filter with threshold 0 where lower is better: 8
+Remaining designs: 0
+Num designs that pass the ALA_fraction filter with threshold 0.3 where lower is better: 8
+Remaining designs: 0
+Num designs that pass the GLY_fraction filter with threshold 0.3 where lower is better: 8
+Remaining designs: 0
+Num designs that pass the GLU_fraction filter with threshold 0.3 where lower is better: 8
+Remaining designs: 0
+Num designs that pass the LEU_fraction filter with threshold 0.3 where lower is better: 8
+Remaining designs: 0
+Num designs that pass the VAL_fraction filter with threshold 0.3 where lower is better: 8
+Remaining designs: 0
+Only 0 designs pass filters. We highly recommend relaxing the thresholds.
+
+
+Performing lazy greedy diversity optimization.:   0%|          | 0/5 [00:00<?, ?it/s]Performing lazy greedy diversity optimization.: 100%|██████████| 5/5 [00:00<00:00, 6189.94it/s]
+copy top design files: 0it [00:00, ?it/s]copy top design files: 8it [00:00, 1157.97it/s]
+copy diversity files:   0%|          | 0/6 [00:00<?, ?it/s]copy diversity files: 100%|██████████| 6/6 [00:00<00:00, 1434.28it/s]
+Files + CSV saved to /data/antibody_work/llm_filter/steps200_a1.0_w1/final_ranked_designs
+
+Writing design files is done. Now making plots for a final summary .pdf file with statistics.
+Making liability plots for top 0 sequences.: 0it [00:00, ?it/s]Making liability plots for top 0 sequences.: 0it [00:00, ?it/s]
+A description of metrics and summarizing plots was written to: /data/antibody_work/llm_filter/steps200_a1.0_w1/final_ranked_designs/results_overview.pdf
+
+=== Configuring pipeline ===
+Using dataset artifact: /data/huggingface_home/hub/datasets--boltzgen--inference-data/snapshots/c3d36fd276e9caf098c75d4113c6d5eb320b1a4c/mols.zip
+************** Checking design spec: example/fab_targets/pdl1_antibody_mini.yaml **************
+
+Removing leading and/or trailing unresolved residues from included part of chain A in /opt/boltzgen/example/fab_targets/7uxq.cif.
+  Leading unresolved:  MET
+  Trailing unresolved: HIS
+
+Chain ids conflict with existing chain ids. Renaming with {'A': 'C'}. This is for the structure from '['../fab_scaffolds/adalimumab.6cr1.yaml', '../fab_scaffolds/necitumumab.6b3s.yaml']'.
+Total designed residues: 59
+Design specification visualization is written to /data/antibody_work/llm_filter/steps200_a1.0_w1/pdl1_antibody_mini.cif
+***********************************************************************************************
+Using kernels: False [device capability: (8, 0)]
+Config overrides for protocol antibody-anything: {'analysis': ['largest_hydrophobic=false', 'largest_hydrophobic_refolded=false'], 'filtering': ['filter_cysteine=true']}
+Using 1 devices
+Raw designs will be saved to: /data/antibody_work/llm_filter/steps200_a1.0_w1/intermediate_designs
+Using diffusion batch size: 10
+Number of diffusion batches: 1000
+Using model artifact: /data/huggingface_home/hub/models--boltzgen--boltzgen-1/snapshots/c1be29e1f82ffcc72264f64b993c43fb4e0d17f0/boltzgen1_diverse.ckpt
+Using model artifact: /data/huggingface_home/hub/models--boltzgen--boltzgen-1/snapshots/c1be29e1f82ffcc72264f64b993c43fb4e0d17f0/boltzgen1_adherence.ckpt
+Inverse fold will avoid the following residues: ['CYS']
+Inverse-folded designs will be saved to: /data/antibody_work/llm_filter/steps200_a1.0_w1/intermediate_designs_inverse_folded
+Using model artifact: /data/huggingface_home/hub/models--boltzgen--boltzgen-1/snapshots/c1be29e1f82ffcc72264f64b993c43fb4e0d17f0/boltzgen1_ifold.ckpt
+Using model artifact: /data/huggingface_home/hub/models--boltzgen--boltzgen-1/snapshots/c1be29e1f82ffcc72264f64b993c43fb4e0d17f0/boltz2_conf_final.ckpt
+Final ranked designs will be saved to: /data/antibody_work/llm_filter/steps200_a1.0_w1/final_ranked_designs
+[1] filtering                
+Renaming existing config directory to /data/antibody_work/llm_filter/steps200_a1.0_w1/previous-config-1
+Configuration complete. Configs written to /data/antibody_work/llm_filter/steps200_a1.0_w1/config
+Steps manifest written to /data/antibody_work/llm_filter/steps200_a1.0_w1/steps.yaml
+
+=== Executing pipeline ===
+**************************************************
+Pipeline step 1 of 1: filtering
+Running command: /opt/conda/bin/python3.12 /opt/conda/lib/python3.12/site-packages/boltzgen/resources/main.py /data/antibody_work/llm_filter/steps200_a1.0_w1/config/filtering.yaml
+✓ Step filtering completed successfully in 23.9s
+END steps200 a1.0_w1 RC=0 ELAPSED=53s 2026-12-21 16:50:24

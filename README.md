@@ -15,7 +15,8 @@
 ├── docs/
 │   ├── 开源说明.md                # 许可证与版权填写说明
 │   ├── 实验记录.md                # 实验设计、命令、全部结果、失败记录
-│   └── 环境与卡点记录.md          # 环境/模型/数据卡点 + 解决方案（C550 实测）
+│   ├── 环境与卡点记录.md          # 环境/模型/数据卡点 + 解决方案（C550 实测）
+│   └── LLM实验记录.md             # v1.0.0 后追加的 LLM 辅助策略/设计探索
 ├── scripts/
 │   ├── env.sh                    # C550 环境变量（MACA / LD_LIBRARY_PATH / HF 镜像）
 │   ├── setup.sh                  # 一次性准备：抗原、精简配置、权重、check
@@ -251,6 +252,31 @@ python scripts/analyze.py     # 生成 results/metrics_summary.csv 等 + 图（�
   差异与限制：本地无 matplotlib，未重绘 `results/figures/` 两张 PNG（由 C550 生成并入库，文件保留）；
   未重跑依赖沐曦 C550 + BoltzGen 环境的 GPU 五步流程，端到端复现需按「复现步骤」在 C550 上执行。
 - 展示材料：本 README、`results/figures/` 两张图、各 run 的 `results_overview.pdf`。
+
+## 8. LLM 辅助探索（2026-12-21，`v1.0.0` 之后）
+
+> 以下为固定评审版本 `v1.0.0` 之后的追加探索，不改变 `v1.0.0` 快照；LLM 为 WorkBuddy Agent
+> 单次会话（环境标注模型 DeepSeek-V4.1-Flash）。全部为计算预测，未经湿实验验证。
+> 完整记录、提示与局限见 [`docs/LLM实验记录.md`](docs/LLM实验记录.md)。
+
+- **E1 LLM 预设筛选策略（无新生成）**：在 `base`(16)、`steps50`(8)、`steps200`(8) 三个候选池上，
+  对 `alpha∈{0.001,0.5,1.0} × 界面指标权重 w∈{1,0.5,0.25}` 的 9 种 filtering 策略做 27 次
+  CPU 复跑（全部 `rc=0`），评价统一效用 U（ipTM/氢键/ΔSASA 越高越好、RMSD/liability 越低越好，
+  池内百分位均值）。LLM 在看网格结果前的推荐 `alpha=0.5, w=0.5, budget=6` 平均 U=**0.6569**，
+  高于默认 `a0.001_w1` 的 0.6215（+5.7%），在 2/3 个池达到网格最优；网格最优共用策略
+  `a0.001_w0.5` 平均 0.6667。但在只看 ipTM+氢键的 U2 下，LLM 策略略低于默认（0.6892 vs 0.6962）。
+  结论：**LLM 先验能提出较好的候选策略，但不能替代小网格实测选择**。[汇总表](results/llm_filter_summary.md)
+- **E2 LLM 表位约束引导 CDR 设计（pilot）**：让 LLM 将 PD-L1 表位知识转为 BoltzGen
+  `binding_types`（7UXQ label 37..41,49,59,96..108 为 binding，其余 not_binding），保持骨架、
+  CDR 长度范围与采样参数不变，在 C550 跑 8 designs/50 steps/budget 6（5/5 步成功，0 失败）。
+  对照同规模 `steps50`：全 8 候选 ipTM 0.257→0.281、氢键 3.125→3.375、liability 157.5→151.9
+  改善，但 ΔSASA 847.1→729.4、RMSD 11.65→12.68 变差；top-6 同向（ipTM 0.268→0.307、
+  氢键 3.67→3.83，ΔSASA 839.4→735.8、RMSD 10.33→13.69）。与官方 16-design `base` top-6
+  （ipTM 0.322、氢键 4.00、ΔSASA 891.2、RMSD 5.81）比亦未全面超过。表位接触比例 0.508（对照
+  `steps50` 0.448、`base` 0.558），且 1 个 top-6 候选接触主要在表位外，说明约束为软条件化。
+  **结论：本次单次 n=8 pilot 未显示 LLM 表位约束能稳定提升基线，结果为混合/有取舍；需多种子
+  重复与更大样本验证。** 产物见 [`results/llm_epitope50/`](results/llm_epitope50/) 与
+  [`results/llm_filter/`](results/llm_filter/)。
 
 ## 局限与后续计划
 

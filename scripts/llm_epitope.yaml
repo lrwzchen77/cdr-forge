@@ -1,0 +1,23 @@
+# LLM-guided antibody design spec (pilot): restrict binding to the PD-L1/PD-1 functional epitope
+# Target: PD-L1 (7uxq chain A; label_seq_id numbering 1..127, auth numbering 18..144)
+# LLM-proposed epitope (label indices): 37..41, 49, 59, 96..108
+#   = auth 54..58, 66, 76, 113..125 on the IgV front face (PD-1/antibody-binding surface)
+# All other target residues marked NOT_BINDING to focus sampling on this functional site.
+# Scaffolds, CDR length ranges and pipeline parameters remain identical to the baseline mini config.
+entities:
+    - file:
+        path: 7uxq.cif
+        include:
+            - chain:
+                id: A
+        binding_types:
+            - chain:
+                id: A
+                binding: "37..41,49,59,96..108"
+            - chain:
+                id: A
+                not_binding: "1..36,42..48,50..58,60..95,109..127"
+    - file:
+        path:
+            - ../fab_scaffolds/adalimumab.6cr1.yaml
+            - ../fab_scaffolds/necitumumab.6b3s.yaml
