@@ -277,6 +277,20 @@ python scripts/analyze.py     # 生成 results/metrics_summary.csv 等 + 图（�
   **结论：本次单次 n=8 pilot 未显示 LLM 表位约束能稳定提升基线，结果为混合/有取舍；需多种子
   重复与更大样本验证。** 产物见 [`results/llm_epitope50/`](results/llm_epitope50/) 与
   [`results/llm_filter/`](results/llm_filter/)。
+- **E3 难靶点扩展：IL-7Rα（2026-12-21 晚）**：针对“PD-L1 较易、提升困难”的反馈，改用 IL-7Rα
+  胞外域（PDB 3UP1 chain A，201 aa）做同规模对照（8 designs / 50 steps / budget 6，同一对 Fab
+  骨架）。IL-7Rα 基线明显更难：全候选 ipTM 0.187、氢键 2.625、ΔSASA 788.2、RMSD 18.70（PD-L1
+  `steps50`：0.257 / 3.125 / 847.1 / 11.65）；top-6 为 0.189 / 2.833 / 787.5 / 17.61。LLM 约束
+  指向 IL-7 结合表位（由 3DI2 界面换算为 3UP1 链内位置 20,46..48,66..71,127..128,180..182）后：
+  全 8 候选 ipTM 0.187→0.224（+19.7%）、氢键 2.625→2.75，但 ΔSASA 788.2→773.7、RMSD 18.70→21.17、
+  liability 141.9→166.9 变差；top-6 ipTM 0.189→0.237（+25.0%）、氢键 2.833→3.167、ΔSASA
+  787.5→824.6，但 RMSD 17.61→21.04、liability 155.0→158.3 变差；最佳候选 ipTM 0.208→0.350
+  （`il7ra_llm_epitope_5`，氢键 2、liability 220）。top-6 表位接触比例 0.061→0.148（2/6 vs 1/6
+  候选有表位接触；rank1 为 61.9%）。**结论：难靶点上出现表位/界面置信度的局部信号，但以结构
+  一致性（RMSD）和 liability 为代价，且为单次 n=8 pilot，不能判定稳定提升。** 另：完整靶点基线
+  前两次尝试失败（设计步停滞一次、SIGSEGV 一次），第三次成功；LLM 约束运行一次成功（996 s），
+  详见 [docs/LLM实验记录.md §3](docs/LLM实验记录.md)。产物见
+  [`results/il7ra_base8/`](results/il7ra_base8/)、[`results/il7ra_llm8/`](results/il7ra_llm8/)。
 
 ## 局限与后续计划
 

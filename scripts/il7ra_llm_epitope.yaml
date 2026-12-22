@@ -1,0 +1,23 @@
+# IL-7Rα (CD127) antibody CDR design with LLM/known IL-7-binding-site constraint (pilot)
+# Target: human IL-7Rα ECD, PDB 3UP1 chain A (modeled res 12..212, 201 aa; chain-relative res_index 1..201)
+# LLM-proposed strategy: block the IL-7 cytokine-binding site on the D1/D2 surface.
+# Interface residues transferred from PDB 3DI2 (IL-7 / IL-7Rα complex; IL-7Rα chain B auth
+# 31,57-59,77-82,138-139,191-193) -> 3UP1 chain-relative positions
+# 20,46-48,66-71,127-128,180-182. All other target residues marked NOT_BINDING.
+entities:
+    - file:
+        path: 3up1.cif
+        include:
+            - chain:
+                id: A
+        binding_types:
+            - chain:
+                id: A
+                binding: "20,46..48,66..71,127..128,180..182"
+            - chain:
+                id: A
+                not_binding: "1..19,21..45,49..65,72..126,129..179,183..201"
+    - file:
+        path:
+            - ../fab_scaffolds/adalimumab.6cr1.yaml
+            - ../fab_scaffolds/necitumumab.6b3s.yaml

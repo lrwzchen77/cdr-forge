@@ -1,0 +1,13 @@
+# IL-7Rα (CD127) antibody CDR design, baseline (no binding-site constraint)
+# Target: human IL-7Rα extracellular domain, PDB 3UP1 chain A (modeled res 12..212, 201 aa)
+# Scaffolds and CDR design ranges identical to pdl1_antibody_mini.yaml (adalimumab + necitumumab)
+entities:
+    - file:
+        path: 3up1.cif
+        include:
+            - chain:
+                id: A
+    - file:
+        path:
+            - ../fab_scaffolds/adalimumab.6cr1.yaml
+            - ../fab_scaffolds/necitumumab.6b3s.yaml

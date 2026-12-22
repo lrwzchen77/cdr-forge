@@ -178,31 +178,144 @@ LLM 组中 `rank2` 仅 1/24 接触落在表位（其余接触在表位外），�
 - 该实验只验证“LLM 提出结合界面约束”这一种参与形式，**未验证** LLM 直接生成 CDR 序列/突变体
   或替代 BoltzGen/Boltz-2 的强干预形式。
 
-## 3. 复现与产物索引
+## 3. 难靶点扩展：IL-7Rα（2026-12-21 傍晚）
+
+### 3.1 动机、靶点与配置
+
+- 反馈：PD-L1 属于相对容易设计的靶点，提升空间有限；建议尝试更难靶点 IL-7Rα，检验
+  “LLM 表位约束”在困难靶点上是否仍成立，并观察完整设计流程的难度（含运行稳定性）。
+- 靶点结构：人 IL-7Rα（CD127）胞外域**未结合配体**晶体结构 PDB
+  [3UP1](https://www.rcsb.org/structure/3UP1) chain A（从
+  `https://files.rcsb.org/download/3UP1.cif` 下载）。建模 201 aa（auth 12–212；N 端 15、
+  C 端 7 个 unresolved 残基由 `boltzgen check` 裁去）；只取蛋白链 A，不含糖链。
+- 对照设置（同为 8 designs / 50 steps / budget 6 / `diffusion_samples=1` / `--use_kernels false`，
+  同一对 Fab 骨架）：
+  - 基线 `il7ra_base8`：`scripts/il7ra_antibody_mini.yaml`，无结合位点约束；
+  - LLM 表位约束 `il7ra_llm8`：`scripts/il7ra_llm_epitope.yaml`。LLM 依据 IL-7Rα/IL-7
+    生物学知识，选择**阻断 IL-7 结合的受体表位**作为约束：先用已知 IL-7/IL-7Rα 复合物 PDB
+    [3DI2](https://www.rcsb.org/structure/3DI2)（IL-7Rα 链 B 与 IL-7 链 A，重原子 <4.5 Å）核对
+    界面残基（auth 31, 57–59, 77–82, 138–139, 191–193），再换算为 3UP1 chain A 截去未解析
+    后的 1-based 链内位置 `20, 46..48, 66..71, 127..128, 180..182`（15 个残基）；其余
+    `not_binding`。`boltzgen check` 的 binding 可视化确认高亮恰为该 15 个位置。
+- 与 PD-L1（127 aa）相比，靶点增大到 201 aa，且设计表位位于 D1/D2 结构域之间的 IL-7 结合面；
+  除靶点（及结合位点约束）外，流程参数与前面 E2 保持一致。
+
+### 3.2 运行与故障记录
+
+| 尝试 | 开始时间（CST） | 结果 | 说明 |
+| --- | --- | --- | --- |
+| 基线尝试 1 | 17:34:09 | 未完成（人工终止） | design 步写出 3/8 中间设计后停滞 >9 min（单个 worker 线程持续 100% CPU；`mx-smi` 物理显存约 12.7 GB，配额 16 GB），日志无报错；终止清理后重试 |
+| 基线尝试 2 | 17:48:47 | 失败（SIGSEGV） | design 步退出 `Signals.SIGSEGV: 11`，`RC=1`、`ELAPSED=118s`，无候选写出 |
+| 基线尝试 3 | 17:52:41 | **成功** | 5/5 步成功，`RC=0`，`ELAPSED=1068s` |
+| LLM 约束运行 | 18:10:42 | **成功** | 5/5 步成功，`RC=0`，`ELAPSED=996s` |
+
+- 各步耗时（s）：
+  - `il7ra_base8`：design 279.1 / inverse_folding 34.5 / folding 456.0 / analysis 253.0 / filtering 21.8；
+  - `il7ra_llm8`：design 267.7 / inverse_folding 34.0 / folding 407.9 / analysis 240.3 / filtering 21.9。
+  - 作为背景，PD-L1 `steps50`（8 designs/50 steps）为 870 s；IL-7Rα 两次成功运行均更慢，符合更大靶点的
+    计算开销预期（各一次运行，不能据此比较约束的耗时效应）。
+- **故障说明**：同一基线配置前两次失败（一次停滞、一次 SIGSEGV，均无 OOM 报错），第三次成功；随后
+  LLM 约束运行一次成功。应视为 201 aa 大靶点在当前 16 GB sGPU 切片上的偶发运行不稳定，不能归因于
+  LLM 或表位约束本身。复现时请保留日志并准备重试。
+
+### 3.3 指标结果
+
+**全部 8 候选（均值）**（PD-L1 `steps50` 列出仅作难度尺度参照）
+
+| 指标 | PD-L1 steps50 | IL-7Rα base8 | IL-7Rα llm8 | LLM − IL-7Rα 基线 |
+| --- | --- | --- | --- | --- |
+| `design_to_target_iptm` | 0.257 | 0.187 | 0.224 | **+0.037（+19.7%）** |
+| `plip_hbonds_refolded` | 3.125 | 2.625 | 2.750 | +0.125（+4.8%） |
+| `delta_sasa_refolded` | 847.1 | 788.2 | 773.7 | −14.6（−1.8%） |
+| `filter_rmsd` | 11.65 | 18.70 | 21.17 | +2.48（+13.2%，变差） |
+| `liability_score` | 157.5 | 141.9 | 166.9 | +25.0（+17.6%，变差） |
+| `design_ptm` | 0.702 | 0.766 | 0.748 | −0.018 |
+
+**Top-6（筛选集均值）**
+
+| 指标 | PD-L1 steps50 top6 | IL-7Rα base8 top6 | IL-7Rα llm8 top6 | LLM − IL-7Rα 基线 |
+| --- | --- | --- | --- | --- |
+| `design_to_target_iptm` | 0.268 | 0.189 | 0.237 | **+0.047（+25.0%）** |
+| `plip_hbonds_refolded` | 3.667 | 2.833 | 3.167 | +0.333（+11.8%） |
+| `delta_sasa_refolded` | 839.4 | 787.5 | 824.6 | +37.1（+4.7%） |
+| `filter_rmsd` | 10.33 | 17.61 | 21.04 | +3.43（+19.5%，变差） |
+| `liability_score` | 160.8 | 155.0 | 158.3 | +3.3（+2.2%，变差） |
+| `design_ptm` | 0.707 | 0.771 | 0.748 | −0.023 |
+
+- **最佳候选**：基线 `il7ra_antibody_mini_7` ipTM **0.208**（氢键 3、ΔSASA 838.3、RMSD 21.7、
+  liability 185）；LLM 约束组 `il7ra_llm_epitope_5` ipTM **0.350**（氢键 2、ΔSASA 942.7、
+  RMSD 16.9、liability 220）。LLM 组 top1 的界面置信度更高，但氢键更少、liability 更高，不能
+  只看 ipTM。
+
+**约束是否作用到实际结合位点（top-6 复合物、重原子 <5 Å 靶点接触残基）**
+
+| 统计 | IL-7Rα base8 top6 | IL-7Rα llm8 top6 |
+| --- | --- | --- |
+| 平均表位内接触比例 | 0.061 | 0.148 |
+| 中位比例 | 0.000 | 0.000 |
+| 平均表位接触残基数 | 1.33 | 3.33 |
+| 至少 1 个表位接触的候选数 | 1/6 | 2/6 |
+
+- 明细：LLM 组 `il7ra_llm_epitope_5`（rank1）13/21 个靶点接触位于表位内（61.9%），
+  `il7ra_llm_epitope_7`（rank5）7/26（26.9%），其余 4 个无表位接触；基线组仅 `mini_5`
+  8/22（36.4%），其余 5 个为 0。明细见 `results/il7ra_base8/contacts_top6.csv` 与
+  `results/il7ra_llm8/contacts_top6.csv`。
+- 说明：`binding_types` 仍是条件化信号而非硬约束；但 IL-7 位点约束确实使 top-1 候选
+  集中在 IL-7 结合面，且组内出现表位接触的候选增多（2/6 vs 1/6）。
+
+### 3.4 结论（诚实、有限）
+
+- **难靶点确认**：同为 8 designs / 50 steps / budget 6，IL-7Rα 基线的全候选 ipTM 0.187、氢键
+  2.625、ΔSASA 788.2、RMSD 18.70，明显差于 PD-L1 `steps50`（0.257 / 3.125 / 847.1 / 11.65）；
+  top-6 同样更低（ipTM 0.189 vs 0.268，氢键 2.833 vs 3.667，RMSD 17.61 vs 10.33）。这与反馈
+  “PD-L1 较易、IL-7Rα 更难”一致，也说明不能把 PD-L1 上微小的指标差异外推到其他靶点。
+- **LLM 表位约束在难靶点上呈现局部积极信号**：全候选 ipTM +19.7%、氢键 +4.8%；top-6 ipTM
+  +25.0%、氢键 +11.8%、ΔSASA +4.7%；top1 候选 ipTM 0.350（基线最佳 0.208）且 61.9% 接触落在
+  IL-7 表位。原因可能是难靶点有更大的界面置信度提升空间，且表位先验把候选导向了功能相关
+  表面（过程指标同向）。
+- **但不是一致提升**：RMSD 明显变差（全 +2.48 Å / top-6 +3.43 Å），liability 变差（全 +25 /
+  top-6 +3.3），`design_ptm` 略降，全候选 ΔSASA −1.8%；表位约束对 4/6 个 top-6 候选仍未生效。
+  单次 n=8、未做种子重复，无法区分约束效应与随机波动；因此只能表述为“在难靶点上观察到
+  值得进一步验证的局部表位/置信度信号与结构一致性代价”，**不能判定 LLM 参与已提升基线**。
+- 运行层面：201 aa 靶点在同一切片上出现偶发停滞/SIGSEGV（前两次失败、后续成功），复现成本与
+  不稳定性也说明“整个设计会很困难”。
+
+## 4. 复现与产物索引
 
 - 配置与脚本：`scripts/llm_epitope.yaml`、`scripts/run_llm_epitope.sh`、
-  `scripts/run_llm_filter_grid.sh`、`scripts/llm_filter_analyze.py`、`scripts/llm_contacts.py`。
+  `scripts/run_llm_filter_grid.sh`、`scripts/llm_filter_analyze.py`、`scripts/llm_contacts.py`；
+  IL-7Rα：`scripts/il7ra_antibody_mini.yaml`、`scripts/il7ra_llm_epitope.yaml`、
+  `scripts/run_il7ra_base.sh`、`scripts/run_il7ra_llm.sh`、`scripts/il7ra_contacts.py`。
 - 运行产物：
-  - E2：`results/llm_epitope50/`（`run.log`、`steps.yaml`、`config/*.yaml`、`all_designs_metrics.csv`、
-    `final_designs_metrics_6.csv`、`final_6_designs/*.cif`、`results_overview.pdf`、`contacts_top6.csv`）；
+  - E2（PD-L1）：`results/llm_epitope50/`（`run.log`、`steps.yaml`、`config/*.yaml`、
+    `all_designs_metrics.csv`、`final_designs_metrics_6.csv`、`final_6_designs/*.cif`、
+    `results_overview.pdf`、`contacts_top6.csv`）；
+  - E3（IL-7Rα）：`results/il7ra_base8/`、`results/il7ra_llm8/`（同上文件结构 + `contacts_top6.csv`）；
   - E1：`results/llm_filter/<pool>/<strategy>/`（27 组 `final_designs_metrics_6.csv` 与 `filter.log`）、
     `results/llm_filter_summary.csv`、`results/llm_filter_summary.md`。
 - 复现命令（C550，需按既有 `scripts/env.sh` 环境）：
   ```bash
   # E2：将 scripts/llm_epitope.yaml 放到 /opt/boltzgen/example/fab_targets/ 后
   bash scripts/run_llm_epitope.sh
+  # E3：下载 3UP1 并放入两个 IL-7Rα 配置后运行（失败时保留日志并重试）
+  curl -fsSL -o /opt/boltzgen/example/fab_targets/3up1.cif https://files.rcsb.org/download/3UP1.cif
+  cp scripts/il7ra_antibody_mini.yaml scripts/il7ra_llm_epitope.yaml /opt/boltzgen/example/fab_targets/
+  bash scripts/run_il7ra_base.sh
+  bash scripts/run_il7ra_llm.sh
   # E1：先有 runs/full、runs/steps50、runs/steps200 再执行
   bash scripts/run_llm_filter_grid.sh
   # 分析（本地）
   python scripts/llm_filter_analyze.py
   python scripts/llm_contacts.py results/llm_epitope50/final_6_designs results/llm_epitope50/contacts_top6.csv
+  python scripts/il7ra_contacts.py results/il7ra_base8/final_6_designs results/il7ra_base8/contacts_top6.csv
+  python scripts/il7ra_contacts.py results/il7ra_llm8/final_6_designs results/il7ra_llm8/contacts_top6.csv
   ```
 - 所有数据与日志均来自 C550 真实运行；未提交连接信息或权重。E1 的 U 效用定义由本次分析预先
-  设定，属于单一评价口径，已用 U4/U2 做敏感性对照；E2 的结论受单次 n=8 与随机骨架长度限制。
+  设定，属于单一评价口径，已用 U4/U2 做敏感性对照；E2/E3 的结论受单次 n=8 与随机骨架长度限制。
 
-## 4. 后续计划
+## 5. 后续计划
 
-1. E2 重复 3–5 个随机种子并扩大 `num_designs`（如 16/32），以区分约束效应与随机噪声；增加
+1. E2/E3 重复 3–5 个随机种子并扩大 `num_designs`（如 16/32），以区分约束效应与随机噪声；增加
    无表位约束但相同设计残基长度的匹配对照。
 2. 将 `binding_types` 弱条件化与更强约束（热点残基接触、界面距离/结构约束）区分开，并在分析
    中预先定义“表位接触比例”作为过程指标，而非只看终局指标。
@@ -210,3 +323,6 @@ LLM 组中 `rank2` 仅 1/24 接触落在表位（其余接触在表位外），�
    与同一套界面指标评测，并保留湿实验前必须的边界说明。
 4. 将 E1 扩展为“LLM 提出 2–3 个候选策略 + 小网格实测选择”的主动学习流程，并在独立候选池上
    测试其泛化；对采样步数等需 GPU 的超参，用带重复的小预算优化而不是单次先验决策。
+5. 对 IL-7Rα 增加多种子/更大 N 的重复，加入“非 IL-7 位点、但同样受限大小”的对照表位，以区分
+   “表位聚焦带来的置信度提升”与一般性约束效应；同时记录并排查 201 aa 靶点在该 sGPU 切片上的
+   偶发停滞/SIGSEGV（显存、进程与驱动状态）。
