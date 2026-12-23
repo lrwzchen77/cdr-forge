@@ -257,7 +257,9 @@ python scripts/analyze.py     # 生成 results/metrics_summary.csv 等 + 图（�
 
 > 以下为固定评审版本 `v1.0.0` 之后的追加探索，不改变 `v1.0.0` 快照；LLM 为 WorkBuddy Agent
 > 单次会话（环境标注模型 DeepSeek-V4.1-Flash）。全部为计算预测，未经湿实验验证。
-> 完整记录、提示与局限见 [`docs/LLM实验记录.md`](docs/LLM实验记录.md)。
+> 注：E2/E3 的表位残基由已知复合物界面计算辅助确定，再转写为 `binding_types` 约束；实验检验
+> 的是该弱条件化干预的效果，**不是对 LLM 蛋白推理/设计能力的评测**，模型能力对比需另行同协议
+> 多模型实验。完整记录、提示与局限见 [`docs/LLM实验记录.md`](docs/LLM实验记录.md)。
 
 - **E1 LLM 预设筛选策略（无新生成）**：在 `base`(16)、`steps50`(8)、`steps200`(8) 三个候选池上，
   对 `alpha∈{0.001,0.5,1.0} × 界面指标权重 w∈{1,0.5,0.25}` 的 9 种 filtering 策略做 27 次
